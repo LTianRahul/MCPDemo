@@ -1,0 +1,117 @@
+const express = require('express');
+const bodyParser = require('body-parser');
+const path = require('path');
+const { v4: uuidv4 } = require('uuid');
+
+// Initialize Express app
+const app = express();
+const PORT = 4500;
+
+// Set up view engine
+app.set('view engine', 'ejs');
+app.set('views', path.join(__dirname, 'views'));
+
+// Middleware
+app.use(bodyParser.urlencoded({ extended: false }));
+app.use(bodyParser.json());
+app.use(express.static(path.join(__dirname, 'public')));
+
+// In-memory data store for inventory items
+let inventoryItems = [
+  {
+    id: uuidv4(),
+    name: 'Laptop',
+    category: 'Electronics',
+    quantity: 10,
+    price: 999.99
+  },
+  {
+    id: uuidv4(),
+    name: 'Desk Chair',
+    category: 'Furniture',
+    quantity: 5,
+    price: 199.99
+  },
+  {
+    id: uuidv4(),
+    name: 'Notebook',
+    category: 'Stationery',
+    quantity: 100,
+    price: 4.99
+  }
+];
+
+// Routes
+// Home page - Display inventory list
+app.get('/', (req, res) => {
+  res.render('index', { 
+    title: 'Inventory Management System',
+    items: inventoryItems
+  });
+});
+
+// Display add item form
+app.get('/add', (req, res) => {
+  res.render('add', { 
+    title: 'Add New Item'
+  });
+});
+
+// Process add item form
+app.post('/add', (req, res) => {
+  const { name, category, quantity, price } = req.body;
+  
+  const newItem = {
+    id: uuidv4(),
+    name,
+    category,
+    quantity: parseInt(quantity),
+    price: parseFloat(price)
+  };
+  
+  inventoryItems.push(newItem);
+  res.redirect('/');
+});
+
+// Display edit item form
+app.get('/edit/:id', (req, res) => {
+  const item = inventoryItems.find(item => item.id === req.params.id);
+  
+  if (!item) {
+    return res.redirect('/');
+  }
+  
+  res.render('edit', { 
+    title: 'Edit Item',
+    item
+  });
+});
+
+// Process edit item form
+app.post('/edit/:id', (req, res) => {
+  const { name, category, quantity, price } = req.body;
+  const itemIndex = inventoryItems.findIndex(item => item.id === req.params.id);
+  
+  if (itemIndex !== -1) {
+    inventoryItems[itemIndex] = {
+      ...inventoryItems[itemIndex],
+      name,
+      category,
+      quantity: parseInt(quantity),
+      price: parseFloat(price)
+    };
+  }
+  
+  res.redirect('/');
+});
+
+// Delete item
+app.get('/delete/:id', (req, res) => {
+  inventoryItems = inventoryItems.filter(item => item.id !== req.params.id);
+  res.redirect('/');
+});
+
+// Start server
+app.listen(PORT, () => {
+  console.log(`Server running on http://localhost:${PORT}`);
+});

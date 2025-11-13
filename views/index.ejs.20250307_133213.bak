@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Weather App</title>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600&family=Oxygen:wght@300;400;700&family=Raleway:wght@100;200;300;400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/skycons-element@1.0.4/dist/skycons-element.min.js"></script>
+</head>
+<body>
+    <h1>WEATHER FORECAST</h1>
+    <div class="unit-dropdown">
+        <select id="temp-unit">
+            <option value="C">°C</option>
+            <option value="F">°F</option>
+            <option value="K">K</option>
+        </select>
+    </div>
+    <div class="container">
+        <div class="city">
+            <div class="title">
+                <h2 id="city-name">Loading...</h2>
+                <h3 id="country-name"></h3>
+            </div>
+            <div class="mb-icon">
+                <skycons-element id="weather-icon" type="clear-day"></skycons-element>
+                <p id="weather-main"></p>
+            </div>
+            <div class="date-time">
+                <div class="dmy">
+                    <div id="current-time" class="current-time"></div>
+                    <div id="current-date" class="current-date"></div>
+                </div>
+                <div class="temperature">
+                    <p><span id="temp">--</span>°<span>C</span></p>
+                </div>
+            </div>
+        </div>
+        <div class="forecast">
+            <div class="today-weather">
+                <h3>Weather Details</h3>
+                <ul>
+                    <li>Temperature <span id="temp-details">--°C</span></li>
+                    <li>Feels Like <span id="feels-like">--°C</span></li>
+                    <li>Humidity <span id="humidity">--%</span></li>
+                    <li>Wind <span id="wind">-- km/h</span></li>
+                    <li>Wind Direction <span id="wind-direction">--°</span></li>
+                    <li>Pressure <span id="pressure">-- hPa</span></li>
+                    <li>Visibility <span id="visibility">-- km</span></li>
+                    <li>Sunrise <span id="sunrise">--:--</span></li>
+                    <li>Sunset <span id="sunset">--:--</span></li>
+                    <li>Weather <span id="weather-description">--</span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="footer">
+        <div class="copyright">
+            <p>Made with ❤️ by <a href="https://github.com/yourusername" target="_blank">Your Name</a></p>
+        </div>
+    </div>
+    
+    <!-- Modal for unit change notification -->
+    <div id="unit-modal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <p id="modal-message">Temperature unit changed!</p>
+        </div>
+    </div>
+    <script src="/js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<%- include('../partials/header', { title: `Transfer Item: ${item.name}` }) %>
+
+<div class="row mb-4">
+  <div class="col-md-8">
+    <h1><i class="bi bi-arrow-left-right"></i> Transfer Item: <%= item.name %></h1>
+  </div>
+  <div class="col-md-4 text-end">
+    <a href="/inventory/<%= item.id %>" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Back to Item
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8 mx-auto">
+    <div class="card shadow">
+      <div class="card-body">
+        <div class="alert alert-info">
+          <i class="bi bi-info-circle"></i> You currently have <strong><%= item.quantity %></strong> units of <strong><%= item.name %></strong> in stock.
+        </div>
+        
+        <form action="/inventory/<%= item.id %>/transfer" method="POST">
+          <div class="mb-3">
+            <label for="quantity" class="form-label">Quantity to Transfer</label>
+            <input type="number" class="form-control" id="quantity" name="quantity" 
+                   min="1" max="<%= item.quantity %>" value="1" required>
+            <div class="form-text">Must be between 1 and <%= item.quantity %>.</div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="newLocationId" class="form-label">Destination Location</label>
+            <select class="form-select" id="newLocationId" name="newLocationId" required>
+              <option value="" disabled selected>Select destination location</option>
+              <% locations.forEach(location => { %>
+                <option value="<%= location.id %>"><%= location.name %></option>
+              <% }); %>
+            </select>
+          </div>
+          
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-arrow-left-right"></i> Transfer Item
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

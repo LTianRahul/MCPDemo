@@ -1,0 +1,40 @@
+<%- include('../partials/header', { title: 'Add New Location' }) %>
+
+<div class="row mb-4">
+  <div class="col-md-8">
+    <h1><i class="bi bi-plus-circle"></i> Add New Location</h1>
+  </div>
+  <div class="col-md-4 text-end">
+    <a href="/locations" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Back to Locations
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8 mx-auto">
+    <div class="card shadow">
+      <div class="card-body">
+        <form action="/locations" method="POST">
+          <div class="mb-3">
+            <label for="name" class="form-label">Location Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+          </div>
+          
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+          </div>
+          
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-plus-circle"></i> Add Location
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,35 @@
+[
+  {
+    "id": "item-001",
+    "name": "Laptop",
+    "description": "Business laptop",
+    "quantity": 10,
+    "locationId": "loc-001",
+    "category": "Electronics",
+    "unitPrice": 999.99,
+    "sku": "LAP-001",
+    "lastUpdated": "2025-03-07T21:31:01.365Z"
+  },
+  {
+    "id": "item-002",
+    "name": "Office Chair",
+    "description": "Ergonomic office chair",
+    "quantity": 15,
+    "locationId": "loc-003",
+    "category": "Furniture",
+    "unitPrice": 199.99,
+    "sku": "CHR-001",
+    "lastUpdated": "2025-03-07T21:31:01.367Z"
+  },
+  {
+    "id": "item-003",
+    "name": "Smartphone",
+    "description": "Latest model smartphone",
+    "quantity": 25,
+    "locationId": "loc-002",
+    "category": "Electronics",
+    "unitPrice": 699.99,
+    "sku": "PHN-001",
+    "lastUpdated": "2025-03-07T21:31:01.367Z"
+  }
+]

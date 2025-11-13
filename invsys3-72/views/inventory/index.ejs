@@ -1,0 +1,149 @@
+<%- include('../partials/header', { title: title || 'Inventory Dashboard' }) %>
+
+<div class="row mb-4">
+  <div class="col-md-8">
+    <h1>
+      <i class="bi bi-clipboard-data"></i>
+      <% if (typeof currentLocation !== 'undefined') { %>
+        <%= currentLocation.name %> Inventory
+      <% } else { %>
+        Inventory Dashboard
+      <% } %>
+    </h1>
+  </div>
+  <div class="col-md-4 text-end">
+    <a href="/inventory/new" class="btn btn-primary">
+      <i class="bi bi-plus-circle"></i> Add New Item
+    </a>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-3">
+    <div class="card bg-primary text-white">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-boxes"></i> Total Items</h5>
+        <h2 class="display-4"><%= summary.totalItems %></h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card bg-success text-white">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-cash"></i> Total Value</h5>
+        <h2 class="display-4">$<%= summary.totalValue.toFixed(2) %></h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card bg-info text-white">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-geo-alt"></i> Locations</h5>
+        <h2 class="display-4"><%= locations.length %></h2>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card bg-warning text-dark">
+      <div class="card-body">
+        <h5 class="card-title"><i class="bi bi-tag"></i> Categories</h5>
+        <h2 class="display-4"><%= Object.keys(summary.itemsByCategory).length %></h2>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-12">
+    <div class="card shadow-sm">
+      <div class="card-header d-flex justify-content-between align-items-center">
+        <h5 class="mb-0"><i class="bi bi-funnel"></i> Filter by Location</h5>
+      </div>
+      <div class="card-body">
+        <div class="d-flex flex-wrap gap-2">
+          <a href="/inventory" class="btn <%= typeof currentLocation === 'undefined' ? 'btn-primary' : 'btn-outline-primary' %>">
+            All Locations
+          </a>
+          <% locations.forEach(location => { %>
+            <a href="/inventory/location/<%= location.id %>" 
+               class="btn <%= (typeof currentLocation !== 'undefined' && currentLocation.id === location.id) ? 'btn-primary' : 'btn-outline-primary' %>">
+              <%= location.name %>
+            </a>
+          <% }); %>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-12">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <h5 class="mb-0"><i class="bi bi-table"></i> Inventory Items</h5>
+      </div>
+      <div class="card-body">
+        <% if (items.length === 0) { %>
+          <div class="alert alert-info">
+            No inventory items found.
+            <% if (typeof currentLocation !== 'undefined') { %>
+              There are no items in <%= currentLocation.name %>.
+            <% } %>
+          </div>
+        <% } else { %>
+          <div class="table-responsive">
+            <table class="table table-striped table-hover">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>SKU</th>
+                  <th>Category</th>
+                  <th>Quantity</th>
+                  <th>Unit Price</th>
+                  <th>Value</th>
+                  <th>Location</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody>
+                <% items.forEach(item => { %>
+                  <tr>
+                    <td><a href="/inventory/<%= item.id %>"><%= item.name %></a></td>
+                    <td><%= item.sku %></td>
+                    <td><span class="badge bg-info text-dark"><%= item.category %></span></td>
+                    <td><%= item.quantity %></td>
+                    <td>$<%= item.unitPrice.toFixed(2) %></td>
+                    <td>$<%= (item.quantity * item.unitPrice).toFixed(2) %></td>
+                    <td><%= item.locationName %></td>
+                    <td>
+                      <div class="btn-group btn-group-sm">
+                        <a href="/inventory/<%= item.id %>" class="btn btn-info">
+                          <i class="bi bi-eye"></i>
+                        </a>
+                        <a href="/inventory/<%= item.id %>/edit" class="btn btn-warning">
+                          <i class="bi bi-pencil"></i>
+                        </a>
+                        <% if (item.quantity > 0) { %>
+                          <a href="/inventory/<%= item.id %>/transfer" class="btn btn-success">
+                            <i class="bi bi-arrow-left-right"></i>
+                          </a>
+                        <% } %>
+                        <form action="/inventory/<%= item.id %>?_method=DELETE" method="POST" class="d-inline">
+                          <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this item?')">
+                            <i class="bi bi-trash"></i>
+                          </button>
+                        </form>
+                      </div>
+                    </td>
+                  </tr>
+                <% }); %>
+              </tbody>
+            </table>
+          </div>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

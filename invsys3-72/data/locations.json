@@ -1,0 +1,17 @@
+[
+  {
+    "id": "loc-001",
+    "name": "Main Warehouse",
+    "description": "Primary storage facility"
+  },
+  {
+    "id": "loc-002",
+    "name": "Retail Store",
+    "description": "Front of house inventory"
+  },
+  {
+    "id": "loc-003",
+    "name": "Office Storage",
+    "description": "Office supplies and equipment"
+  }
+]

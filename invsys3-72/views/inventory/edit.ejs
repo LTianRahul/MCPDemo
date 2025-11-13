@@ -1,0 +1,75 @@
+<%- include('../partials/header', { title: `Edit Item: ${item.name}` }) %>
+
+<div class="row mb-4">
+  <div class="col-md-8">
+    <h1><i class="bi bi-pencil"></i> Edit Item: <%= item.name %></h1>
+  </div>
+  <div class="col-md-4 text-end">
+    <a href="/inventory/<%= item.id %>" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Back to Item
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8 mx-auto">
+    <div class="card shadow">
+      <div class="card-body">
+        <form action="/inventory/<%= item.id %>?_method=PUT" method="POST">
+          <div class="mb-3">
+            <label for="name" class="form-label">Item Name</label>
+            <input type="text" class="form-control" id="name" name="name" value="<%= item.name %>" required>
+          </div>
+          
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3"><%= item.description %></textarea>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="sku" class="form-label">SKU</label>
+              <input type="text" class="form-control" id="sku" name="sku" value="<%= item.sku %>">
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="category" class="form-label">Category</label>
+              <input type="text" class="form-control" id="category" name="category" value="<%= item.category %>">
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="quantity" class="form-label">Quantity</label>
+              <input type="number" class="form-control" id="quantity" name="quantity" min="0" value="<%= item.quantity %>" required>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="unitPrice" class="form-label">Unit Price ($)</label>
+              <input type="number" class="form-control" id="unitPrice" name="unitPrice" min="0" step="0.01" value="<%= item.unitPrice %>" required>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="locationId" class="form-label">Location</label>
+            <select class="form-select" id="locationId" name="locationId" required>
+              <% locations.forEach(location => { %>
+                <option value="<%= location.id %>" <%= item.locationId === location.id ? 'selected' : '' %>>
+                  <%= location.name %>
+                </option>
+              <% }); %>
+            </select>
+          </div>
+          
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-save"></i> Update Item
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

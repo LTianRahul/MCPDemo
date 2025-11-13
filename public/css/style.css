@@ -137,6 +137,31 @@ h1 {
     padding: 20px;
 }
 
+/* Temperature Unit Selector */
+.unit-selector {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 10px 0 20px;
+    color: #fff;
+}
+
+.unit-selector label {
+    margin-right: 10px;
+    font-weight: 600;
+}
+
+.unit-selector select {
+    padding: 5px 10px;
+    border-radius: 4px;
+    background-color: #333;
+    color: #fff;
+    border: 1px solid #555;
+    cursor: pointer;
+    font-family: 'Open Sans', sans-serif;
+}
+
+
 .today-weather h3 {
     text-transform: capitalize;
     font-size: 50px;

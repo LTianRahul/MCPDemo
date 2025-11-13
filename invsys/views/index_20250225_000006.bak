@@ -1,0 +1,55 @@
+<%- include('layout', { title: title, body: `
+<h2>Inventory Items</h2>
+
+<% if (items.length === 0) { %>
+  <p>No items in inventory. <a href="/add">Add some items</a></p>
+<% } else { %>
+  <div class="inventory-summary">
+    <h3>Inventory Summary</h3>
+    <div class="inventory-stats">
+      <div class="stat-card">
+        <p>Total Items</p>
+        <p class="stat-value">${items.length}</p>
+      </div>
+      <div class="stat-card">
+        <p>Total Quantity</p>
+        <p class="stat-value">${items.reduce((sum, item) => sum + item.quantity, 0)}</p>
+      </div>
+      <div class="stat-card">
+        <p>Total Value</p>
+        <p class="stat-value">$${items.reduce((sum, item) => sum + (item.price * item.quantity), 0).toFixed(2)}</p>
+      </div>
+    </div>
+  </div>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Quantity</th>
+        <th>Price ($)</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <% items.forEach(item => { %>
+        <tr>
+          <td><%= item.name %></td>
+          <td><%= item.category %></td>
+          <td><%= item.quantity %></td>
+          <td>$<%= item.price.toFixed(2) %></td>
+          <td class="actions">
+            <a href="/edit/<%= item.id %>" class="btn">Edit</a>
+            <a href="/delete/<%= item.id %>" class="btn btn-danger" onclick="return confirm('Are you sure you want to delete this item?')">Delete</a>
+          </td>
+        </tr>
+      <% }); %>
+    </tbody>
+  </table>
+<% } %>
+
+<div>
+  <a href="/add" class="btn btn-success">Add New Item</a>
+</div>
+` }) %>>

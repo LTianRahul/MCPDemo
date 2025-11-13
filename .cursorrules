@@ -1,0 +1,19 @@
+# BitoAIArchitect MCP Configuration
+
+## Code Architecture & Design Questions
+**Always use BitoAIArchitect MCP** for:
+- Understand endpoints, apis, services, etc
+- Architecture analysis and design patterns
+- Code structure evaluation
+- System design questions
+- Component relationship analysis
+- Technical debt assessment
+- Refactoring recommendations
+- Design pattern identification
+
+When answering any code-related questions, prioritize the BitoAIArchitect MCP 
+to get architectural insights and design recommendations before providing solutions.
+
+Example: "Use BitoAIArchitect MCP to analyze the code architecture, 
+then provide recommendations based on architectural best practices."
+

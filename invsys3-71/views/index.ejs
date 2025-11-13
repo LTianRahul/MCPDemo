@@ -1,0 +1,264 @@
+<!-- Page Header -->
+<div class="page-header">
+    <div class="row align-items-center">
+        <div class="col">
+            <h1 class="page-title animate__animated animate__fadeIn">
+                <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+            </h1>
+            <p class="text-muted">Welcome to InvSys3-71, your modern inventory management solution</p>
+        </div>
+        <div class="col-auto">
+            <button class="btn btn-primary" id="addItemBtn">
+                <i class="fas fa-plus me-2"></i>Add Item
+            </button>
+            <button class="btn btn-outline-primary" id="addLocationBtn">
+                <i class="fas fa-plus me-2"></i>Add Location
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- Stats Cards -->
+<div class="row stats-row">
+    <div class="col-md-3">
+        <div class="stats-card animate__animated animate__fadeInUp" style="animation-delay: 0.1s;">
+            <div class="stats-icon bg-primary">
+                <i class="fas fa-box"></i>
+            </div>
+            <div class="stats-info">
+                <h5>Total Items</h5>
+                <h3 id="totalItems"><%= items.length %></h3>
+            </div>
+            <div class="stats-progress">
+                <div class="progress">
+                    <div class="progress-bar bg-primary" role="progressbar" style="width: 75%" aria-valuenow="75" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stats-card animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+            <div class="stats-icon bg-success">
+                <i class="fas fa-map-marker-alt"></i>
+            </div>
+            <div class="stats-info">
+                <h5>Locations</h5>
+                <h3 id="totalLocations"><%= locations.length %></h3>
+            </div>
+            <div class="stats-progress">
+                <div class="progress">
+                    <div class="progress-bar bg-success" role="progressbar" style="width: 60%" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stats-card animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+            <div class="stats-icon bg-warning">
+                <i class="fas fa-dollar-sign"></i>
+            </div>
+            <div class="stats-info">
+                <h5>Total Value</h5>
+                <h3 id="totalValue">$<%= items.reduce((sum, item) => sum + (item.price * item.quantity || 0), 0).toFixed(2) %></h3>
+            </div>
+            <div class="stats-progress">
+                <div class="progress">
+                    <div class="progress-bar bg-warning" role="progressbar" style="width: 45%" aria-valuenow="45" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="stats-card animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+            <div class="stats-icon bg-info">
+                <i class="fas fa-tags"></i>
+            </div>
+            <div class="stats-info">
+                <h5>Categories</h5>
+                <h3 id="totalCategories"><%= new Set(items.map(item => item.category).filter(Boolean)).size || 0 %></h3>
+            </div>
+            <div class="stats-progress">
+                <div class="progress">
+                    <div class="progress-bar bg-info" role="progressbar" style="width: 30%" aria-valuenow="30" aria-valuemin="0" aria-valuemax="100"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Inventory & Locations Tabs -->
+<div class="content-tabs">
+    <ul class="nav nav-tabs" id="inventoryTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="inventory-tab" data-bs-toggle="tab" data-bs-target="#inventory" type="button" role="tab" aria-controls="inventory" aria-selected="true">
+                <i class="fas fa-boxes me-2"></i>Inventory Items
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="locations-tab" data-bs-toggle="tab" data-bs-target="#locations" type="button" role="tab" aria-controls="locations" aria-selected="false">
+                <i class="fas fa-map-marker-alt me-2"></i>Locations
+            </button>
+        </li>
+    </ul>
+    <div class="tab-content" id="inventoryTabsContent">
+        <!-- Inventory Tab -->
+        <div class="tab-pane fade show active" id="inventory" role="tabpanel" aria-labelledby="inventory-tab">
+            <div class="card animate__animated animate__fadeIn">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Quantity</th>
+                                    <th>Price</th>
+                                    <th>Location</th>
+                                    <th>Category</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventoryTableBody">
+                                <% if (items.length === 0) { %>
+                                    <tr>
+                                        <td colspan="7" class="text-center">No items in inventory. Click "Add Item" to get started.</td>
+                                    </tr>
+                                <% } else { %>
+                                    <% items.forEach(item => { %>
+                                        <tr data-item-id="<%= item.id %>">
+                                            <td><%= item.name %></td>
+                                            <td><%= item.description || '-' %></td>
+                                            <td><%= item.quantity %></td>
+                                            <td>$<%= item.price ? item.price.toFixed(2) : '0.00' %></td>
+                                            <td>
+                                                <% const location = locations.find(loc => loc.id === item.locationId); %>
+                                                <%= location ? location.name : 'Unknown' %>
+                                            </td>
+                                            <td><%= item.category || '-' %></td>
+                                            <td>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-sm btn-outline-primary edit-item-btn">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button type="button" class="btn btn-sm btn-outline-danger delete-item-btn">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <% }); %>
+                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Locations Tab -->
+        <div class="tab-pane fade" id="locations" role="tabpanel" aria-labelledby="locations-tab">
+            <div class="card animate__animated animate__fadeIn">
+                <div class="card-body">
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Location Name</th>
+                                    <th>Item Count</th>
+                                    <th>Total Value</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="locationsTableBody">
+                                <% if (locations.length === 0) { %>
+                                    <tr>
+                                        <td colspan="4" class="text-center">No locations defined. Click "Add Location" to get started.</td>
+                                    </tr>
+                                <% } else { %>
+                                    <% locations.forEach(location => { %>
+                                        <tr data-location-id="<%= location.id %>">
+                                            <td><%= location.name %></td>
+                                            <td>
+                                                <% const locationItems = items.filter(item => item.locationId === location.id); %>
+                                                <%= locationItems.length %>
+                                            </td>
+                                            <td>
+                                                <% const locationValue = locationItems.reduce((sum, item) => sum + (item.price * item.quantity || 0), 0); %>
+                                                $<%= locationValue.toFixed(2) %>
+                                            </td>
+                                            <td>
+                                                <div class="btn-group">
+                                                    <button type="button" class="btn btn-sm btn-outline-primary edit-location-btn">
+                                                        <i class="fas fa-edit"></i>
+                                                    </button>
+                                                    <button type="button" class="btn btn-sm btn-outline-danger delete-location-btn">
+                                                        <i class="fas fa-trash"></i>
+                                                    </button>
+                                                </div>
+                                            </td>
+                                        </tr>
+                                    <% }); %>
+                                <% } %>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Recent Activity -->
+<div class="row mt-4">
+    <div class="col-md-12">
+        <div class="card animate__animated animate__fadeInUp">
+            <div class="card-header">
+                <h5 class="card-title"><i class="fas fa-history me-2"></i>Recent Activity</h5>
+            </div>
+            <div class="card-body">
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-icon bg-primary">
+                            <i class="fas fa-plus"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h6>New item added</h6>
+                            <p>Laptop - MacBook Pro 16" was added to inventory</p>
+                            <span class="activity-time">5 minutes ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon bg-success">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h6>Item updated</h6>
+                            <p>Quantity updated for Wireless Mouse from 12 to 15</p>
+                            <span class="activity-time">2 hours ago</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon bg-danger">
+                            <i class="fas fa-trash"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h6>Item removed</h6>
+                            <p>Keyboard - Mechanical RGB was removed from inventory</p>
+                            <span class="activity-time">Yesterday</span>
+                        </div>
+                    </div>
+                    <div class="activity-item">
+                        <div class="activity-icon bg-info">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="activity-content">
+                            <h6>New location added</h6>
+                            <p>New location "Distribution Center" was added</p>
+                            <span class="activity-time">2 days ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

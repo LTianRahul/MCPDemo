@@ -1,0 +1,74 @@
+<%- include('../partials/header', { title: 'Add New Inventory Item' }) %>
+
+<div class="row mb-4">
+  <div class="col-md-8">
+    <h1><i class="bi bi-plus-circle"></i> Add New Inventory Item</h1>
+  </div>
+  <div class="col-md-4 text-end">
+    <a href="/inventory" class="btn btn-secondary">
+      <i class="bi bi-arrow-left"></i> Back to Inventory
+    </a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-8 mx-auto">
+    <div class="card shadow">
+      <div class="card-body">
+        <form action="/inventory" method="POST">
+          <div class="mb-3">
+            <label for="name" class="form-label">Item Name</label>
+            <input type="text" class="form-control" id="name" name="name" required>
+          </div>
+          
+          <div class="mb-3">
+            <label for="description" class="form-label">Description</label>
+            <textarea class="form-control" id="description" name="description" rows="3"></textarea>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="sku" class="form-label">SKU</label>
+              <input type="text" class="form-control" id="sku" name="sku" placeholder="Auto-generated if left blank">
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="category" class="form-label">Category</label>
+              <input type="text" class="form-control" id="category" name="category" value="Uncategorized">
+            </div>
+          </div>
+          
+          <div class="row">
+            <div class="col-md-6 mb-3">
+              <label for="quantity" class="form-label">Quantity</label>
+              <input type="number" class="form-control" id="quantity" name="quantity" min="0" value="0" required>
+            </div>
+            
+            <div class="col-md-6 mb-3">
+              <label for="unitPrice" class="form-label">Unit Price ($)</label>
+              <input type="number" class="form-control" id="unitPrice" name="unitPrice" min="0" step="0.01" value="0.00" required>
+            </div>
+          </div>
+          
+          <div class="mb-3">
+            <label for="locationId" class="form-label">Location</label>
+            <select class="form-select" id="locationId" name="locationId" required>
+              <option value="" disabled selected>Select a location</option>
+              <% locations.forEach(location => { %>
+                <option value="<%= location.id %>"><%= location.name %></option>
+              <% }); %>
+            </select>
+          </div>
+          
+          <div class="d-grid gap-2">
+            <button type="submit" class="btn btn-primary">
+              <i class="bi bi-plus-circle"></i> Add Item
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<%- include('../partials/footer') %>

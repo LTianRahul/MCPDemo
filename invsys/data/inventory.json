@@ -1,0 +1,23 @@
+[
+  {
+    "id": "e5b9d123-a1b2-4c3d-e5f6-789012345678",
+    "name": "Laptop",
+    "category": "Electronics",
+    "quantity": 10,
+    "price": 999.99
+  },
+  {
+    "id": "a1b2c3d4-e5f6-7890-1234-567890abcdef",
+    "name": "Desk Chair",
+    "category": "Furniture",
+    "quantity": 5,
+    "price": 199.99
+  },
+  {
+    "id": "12345678-90ab-cdef-1234-567890abcdef",
+    "name": "Notebook",
+    "category": "Stationery",
+    "quantity": 100,
+    "price": 4.99
+  }
+]

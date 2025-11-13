@@ -26,16 +26,31 @@
                     <div id="current-date" class="current-date"></div>
                 </div>
                 <div class="temperature">
-                    <p><span id="temp">--</span>°<span>C</span></p>
+                    <p><span id="temp">--</span>°<span id="temp-unit">C</span></p>
                 </div>
             </div>
         </div>
         <div class="forecast">
             <div class="today-weather">
                 <h3>Weather Details</h3>
+                <div class="unit-selector">
+                    <label for="temp-units">Temperature Unit:</label>
+                    <select id="temp-units">
+                        <option value="celsius" selected>Celsius (°C)</option>
+                        <option value="fahrenheit">Fahrenheit (°F)</option>
+                        <option value="kelvin">Kelvin (K)</option>
+                    </select>
+                </div>
                 <ul>
                     <li>Temperature <span id="temp-details">--°C</span></li>
+                    <li>Feels Like <span id="feels-like">--°C</span></li>
                     <li>Humidity <span id="humidity">--%</span></li>
+                    <li>Pressure <span id="pressure">-- hPa</span></li>
+                    <li>Wind Speed <span id="wind-speed">-- m/s</span></li>
+                    <li>Wind Direction <span id="wind-direction">--°</span></li>
+                    <li>Visibility <span id="visibility">-- km</span></li>
+                    <li>Sunrise <span id="sunrise">--:--</span></li>
+                    <li>Sunset <span id="sunset">--:--</span></li>
                     <li>Weather <span id="weather-description">--</span></li>
                 </ul>
             </div>
